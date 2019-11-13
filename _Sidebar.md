@@ -7,7 +7,7 @@
 * [Attack Methodology](https://github.com/ticarpi/jwt_tool/wiki/Attack-Methodology)
 ### Digging into JWT Security
 * [Vulnerable 'Claims'](https://github.com/ticarpi/jwt_tool/wiki/Vulnerable-Claims)
-* [Known Exploits](https://github.com/ticarpi/jwt_tool/wiki/Known-Exploits)
+* [Known Exploits](https://github.com/ticarpi/jwt_tool/wiki/Known-Exploits-and-Attacks)
 * [Finding Public Keys](https://github.com/ticarpi/jwt_tool/wiki/Finding-Public-Keys)
 * [Tampering and Fuzzing](https://github.com/ticarpi/jwt_tool/wiki/Tampering-and-Fuzzing)
 * [Stealing JWTs](https://github.com/ticarpi/jwt_tool/wiki/Stealing-JWTs)
