@@ -13,14 +13,14 @@ Enjoy!
 
 ---
 ## Menu
-* [JWT Primer](https://github.com/ticarpi/wiki/JWTPrimer)
-* [Attack Methodology](https://github.com/ticarpi/wiki/AttackMethodology)
-* [Vulnerable 'Claims'](https://github.com/ticarpi/wiki/VulnerableClaims)
-* [Known Exploits](https://github.com/ticarpi/wiki/KnownExploits)
-* [Finding Public Keys](https://github.com/ticarpi/wiki/FindingPublicKeys)
-* [Tampering and Fuzzing](https://github.com/ticarpi/wiki/TamperingFuzzing)
-* [Stealing JWTs](https://github.com/ticarpi/wiki/StealingJWTs)
-* [Using jwt_tool](https://github.com/ticarpi/wiki/Usingjwt_tool)
+* [JWT Primer](https://github.com/ticarpi/jwt_tool/wiki/JWT-Primer)
+* [Attack Methodology](https://github.com/ticarpi/jwt_tool/wiki/Attack-Methodology)
+* [Vulnerable 'Claims'](https://github.com/ticarpi/jwt_tool/wiki/Vulnerable-Claims)
+* [Known Exploits](https://github.com/ticarpi/jwt_tool/wiki/Known-Exploits-and-Attacks)
+* [Finding Public Keys](https://github.com/ticarpi/jwt_tool/wiki/Finding-Public-Keys)
+* [Tampering and Fuzzing](https://github.com/ticarpi/jwt_tool/wiki/Tampering-and-Fuzzing)
+* [Stealing JWTs](https://github.com/ticarpi/jwt_tool/wiki/Stealing-JWTs)
+* [Using jwt_tool](https://github.com/ticarpi/jwt_tool/wiki/Using-jwt_tool)
 
 ---
 ## Intro to this wiki
