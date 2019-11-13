@@ -31,7 +31,7 @@ JSON Web Tokens can be a fascinating avenue for pentesters as they are not only 
 ...and probably more besides!
 
 The process for attacking tokens will clearly depend on the circumstances of the JWT configuration and implementation you are testing, but the above menu should help you navigate about and find methods to try out.  
-Or just jump straight to the [Attack Methodology](https://github.com/ticarpi/wiki/AttackMethodology) if you feel so inclined!
+Or just jump straight to the [Attack Methodology](https://github.com/ticarpi/jwt_tool/wiki/Attack-Methodology) if you feel so inclined!
 
 ---
 ## What this wiki covers
