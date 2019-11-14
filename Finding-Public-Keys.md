@@ -1,5 +1,3 @@
-# Finding Public Keys
-
 In order to try some of the attack paths for tokens with asymmetric encryption we may need to find the Public Key. There are a number of possible methods.
 
 ## SSL key reuse
