@@ -1,4 +1,3 @@
-# Vulnerable claims
 The following are 'official' or required claims according to the relevant RFCs.
 Their functions are identified here, as well as any observed or theoretical vulnerabilities they may expose.
 
