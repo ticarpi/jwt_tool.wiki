@@ -1,5 +1,3 @@
-# Using jwt_tool
-
 ## Installation:
 `jwt_tool` was written using native Python 3 libraries, without having any dependencies on any of the many JWT libraries that could have been utilised.  
 The only dependencies are for the crypto processes, such as signing and verifying RSA/ECDSA/PSS tokens, generating and reconstructing Public/Private Keys, and a few other practical tasks.  
