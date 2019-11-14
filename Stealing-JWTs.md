@@ -1,4 +1,3 @@
-# Stealing JWTs
 There's no need to hack JWTs if you can **steal** and replay them!
 
 If you have other vulnerabilities in the application you may be able to steal or hijack the tokens of other users.
