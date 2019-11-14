@@ -1,5 +1,3 @@
-# Tampering and Fuzzing
-
 ## Tampering
 Once you have a successful exploit you can tamper with the Payload data to attempt various attacks.
 These may include changing a username or user ID to take over another account, it might be adjusting your role list on an application, it might involve enabling admin properties. Just look at the available claims and see what you can do with them.  
