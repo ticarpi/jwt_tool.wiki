@@ -113,9 +113,9 @@ If the attack is successful our forged token will be validated and the original 
 To put it another way, if you are logged in as "user1" with a valid token and you try the alg:none attack with all the Payload data left intact and are *logged out* then the attack didn't work.  
 If you stay *logged in* then your attack was successful and you can start playing with the Payload values to see what you can now adjust to gain privileges or other beneficial results.
 
-*For more details on Known JWT Vulnerabilities and how to exploit them jump to [Known Exploits](https://github.com/ticarpi/wiki/KnownExploits)*
+*For more details on Known JWT Vulnerabilities and how to exploit them jump to [Known Exploits](https://github.com/ticarpi/jwt_tool/wiki/Known-Exploits-and-Attacks)*
 
-**All the commands for performing these attacks in jwt_tool can be found here: [Using jwt_tool](https://github.com/ticarpi/wiki/Usingjwt_tool)**
+**All the commands for performing these attacks in jwt_tool can be found here: [Using jwt_tool](https://github.com/ticarpi/jwt_tool/wiki/Using-jwt_tool)**
 
 ### Test Vulns - 'none' Algorithm (CVE-2015-9235):
 Set **"alg": "none"** with no signature, but don't change the payload - does page still return valid?  
