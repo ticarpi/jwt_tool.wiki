@@ -124,7 +124,7 @@ Set **"alg": "none"** with no signature, but don't change the payload - does pag
 * If the page returns valid then you have a bypass - go tampering.
 
 ### Test Vulns - RSA Key Confusion (CVE-2016-5431):
-You'll need an RSA Public Key to test this. Sometimes the application provides this via an API, or something hidden in the docs. Check out [Finding Public Keys](https://github.com/ticarpi/wiki/FindingPublicKeys) for more tips.  
+You'll need an RSA Public Key to test this. Sometimes the application provides this via an API, or something hidden in the docs. Check out [Finding Public Keys](https://github.com/ticarpi/jwt_tool/wiki/Finding-Public-Keys) for more tips.  
 You will also need to use the right format of the Public Key. If the key is provided then you're fine, if not then best guess is [PEM format](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail). Note that PEM should contain a single *newline* character at the end, however some tools may miss this off when exporting a key.  
 *Use jwt_tool's -V flag alongside the -pk public.pem argument to verify that the Public Key you found matches the key used to sign the token*  
 *Use jwt_tool's -K flag alongside the -pk public.pem argument to forge a new attack token*
