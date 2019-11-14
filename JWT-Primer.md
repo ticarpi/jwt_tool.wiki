@@ -1,5 +1,3 @@
-# JWT Primer
-
 JWT is a standard used for authorisation and/or verifiable data storage/transfer between a client and server. In practice this usually means between a user of a site and the site itself.
 
 JWT is often used for 'sessionless' user activity, authorisation, and management.
