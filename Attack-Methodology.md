@@ -17,8 +17,8 @@ The below steps are roughly in order, with some tests building on the results of
 
 ### Identify the token
 Your first goal is to identify that the application is using JWT. The easiest way to do this is to search the proxy tool's history for some JWT regexes:  
-``[= ]ey[A-Za-z0-9_-]*\.[A-Za-z0-9._-]*`` - url-safe JWT version  
-``[= ]ey[A-Za-z0-9_\/+-]*\.[A-Za-z0-9._\/+-]*`` - all JWT versions (higher possibility of false positives)  
+``[= ]eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9._-]*`` - url-safe JWT version  
+``[= ]eyJ[A-Za-z0-9_\/+-]*\.[A-Za-z0-9._\/+-]*`` - all JWT versions (higher possibility of false positives)  
 
 ### Identify a test page
 From this point on we will be replaying tokens and looking for variations in the responses in order to identify issues. It is important to find a base request to use that provides a useful response that is clear whether a token is still valid.  
