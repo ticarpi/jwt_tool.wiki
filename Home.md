@@ -42,6 +42,9 @@ Some coverage of JWK/JWKS and other crossover areas had been included as they ar
 
 ### Not covered
 As this guide is targeted at testers its structure may not be practical for developers to use it as a defensive guide, although various sections should prove very useful.  
+
+---
+## Best Practice
 There are great best-practice advisories for JWT usage on other sites, however the basic principles are:
 * Restrict accepted algorithms to the ONE you want to use
 * Verify all tokens before processing the payload data
