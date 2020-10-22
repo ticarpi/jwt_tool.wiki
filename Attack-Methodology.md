@@ -1,3 +1,5 @@
+> This page is under review - please visit [https://github.com/ticarpi/jwt_tool/wiki/Using-jwt_tool](https://github.com/ticarpi/jwt_tool/wiki/Using-jwt_tool) for the updated syntax for jwt_tool v2
+
 Below is presented a workflow for checking JWTs on a web application or an API.  
 Testing tokens can be done in a variety of ways, but the crucial part is that you'll need a way to send the HTTP request and read the full, explicit response.  
 It might be tempting to just adjust the JWT cookie in your browser and reload the page, but this is prone to a number of potential issues and you're likely to miss something that could prove useful.  
