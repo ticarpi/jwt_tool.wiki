@@ -115,7 +115,7 @@ $ python3 jwt_tool.py JWT_HERE -S hs256 -p jwt-secret-key
 
 Inject into (new or existing) header and payload claims (-hc/-pc) - match claims and values evenly with matching header and payload values (-hv/-pv):    
 ```
-$ python3 jwt_tool.py JWT_HERE -I -hc header1 -hv testval1 -hc header2 -hv testval2 -pc payload1 =pv testval3
+$ python3 jwt_tool.py JWT_HERE -I -hc header1 -hv testval1 -hc header2 -hv testval2 -pc payload1 -pv testval3
 ```
 
 Fuzz values for header and payload claims by specifying a text file for any ONE (maximum) payload or header value (-hv/pv):    
@@ -138,7 +138,7 @@ For example you can specify a token and Fuzz values, then sign it using an explo
 $ python3 jwt_tool.py JWT_HERE -I -pc image_path -pv path_traversal_tests.txt -X a
 ```
 ```
-$ python3 jwt_tool.py JWT_HERE -I -pc image_path -pv path_traversal_tests.txt -S es512 -pk jwttool_custom_private_EC.pem
+$ python3 jwt_tool.py JWT_HERE -I -pc image_path -pv path_traversal_tests.txt -S es512 -pk jwttool_custom_private_EC.pem -t https://www.ticarpi.com/ -rc "jwt=JWT_HERE;anothercookie=test"
 ```
 
 *Try combining various options and see how complex you can make it!*
