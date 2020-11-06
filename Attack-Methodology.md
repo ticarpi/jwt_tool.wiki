@@ -1,23 +1,61 @@
 > This page is under review - please visit [https://github.com/ticarpi/jwt_tool/wiki/Using-jwt_tool](https://github.com/ticarpi/jwt_tool/wiki/Using-jwt_tool) for the updated syntax for jwt_tool v2
 
 Below is presented a workflow for checking JWTs on a web application or an API.  
+
+### Choosing your approach
 Testing tokens can be done in a variety of ways, but the crucial part is that you'll need a way to send the HTTP request and read the full, explicit response.  
 It might be tempting to just adjust the JWT cookie in your browser and reload the page, but this is prone to a number of potential issues and you're likely to miss something that could prove useful.  
 My recommendation would be to use an "intercepting proxy" tool such as Burp Suite (the free version will suffice) or ZAP, or for APIs you could use POSTMan or an equivalent.  
 In a pinch I've used curl, but to do that you'll need to reconstruct all the headers of the original HTTP request, so this can be prone to false positives/negatives unless you're really careful.  
 
-## Setting up
+When using a proxy tool you can tamper with your requests and read the responses, so you can swap out JWTs and see what they do to the application.  
+
+>Thankfully with [jwt_tool v2](https://github.com/ticarpi/jwt_tool) you can now use the tool to send tokens to the application you are testing while capturing the requests/responses in a proxy tool like Burp.  
+It also now features a '*Playbook*' scanning mode that follows the methodology described below.  
+The steps are detailed below, but (almost) all the steps are now performed automatically for you if you use that option.
+
+## Setting up your system
 * Install your intercepting proxy
 * Set your browser to use the proxy for all HTTP(S) requests
 * Install the proxy's SSL certificate (if using an HTTPS connection)
+* (Optional) Install and setup jwt_tool v2
 * Use the target site as required, making sure the traffic is being seen in the intercepting proxy's history.
 
+---
+## The Steps
+* The Setup:
+  * Find JWT tokens
+  * Identify a test page
+  * Check that your test cases work (replay the token)
+* The simple checks
+  * Is it required?
+  * Is it checked?
+  * Is it persistent? (Does it continue working after failed tokens are sent)
+  * Where is it created?
+  * Are the claims processed before/despite validation?
+  * Weak HMAC secret used as a key
+* The basic exploits
+  * 'none' Algorithm (CVE-2015-9235)
+  * RSA Key Confusion (CVE-2016-5431)
+  * JWKS Injection (CVE-2018-0114)
+* The advanced tests
+  * "kid" issues - reveal key
+  * "kid" issues - path traversal
+  * URL Tampering Attacks
+  * JWKS Spoofing
+* Extra checks
+  * Cross-service relay attacks
+  * Does the expiry get checked?
+* Taking it further
+  * Fuzzing existing claims (forcing errors)
+  * Parameter Pollution (Claim Pollution?) [IN PROGRESS]
+  * Injecting unexpected claims [IN PROGRESS]
 ---
 ## The Workflow
 
 The below steps are roughly in order, with some tests building on the results of previous tests. So follow along in order.
 
-### Identify the token
+### Find JWT tokens
 Your first goal is to identify that the application is using JWT. The easiest way to do this is to search the proxy tool's history for some JWT regexes:  
 ``[= ]eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9._-]*`` - url-safe JWT version  
 ``[= ]eyJ[A-Za-z0-9_\/+-]*\.[A-Za-z0-9._\/+-]*`` - all JWT versions (higher possibility of false positives)  
