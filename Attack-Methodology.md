@@ -40,6 +40,7 @@ The steps are detailed below, but (almost) all the steps are now performed autom
   * 'none' Algorithm (CVE-2015-9235)
   * RSA Key Confusion (CVE-2016-5431)
   * JWKS Injection (CVE-2018-0114)
+  * null signature (CVE-2020-28042)
 * The advanced tests
   * "kid" issues - reveal key
   * "kid" issues - path traversal
@@ -174,7 +175,13 @@ You will also need to use the right format of the Public Key. If the key is prov
 
 ### Test vulns - JWKS Injection (CVE-2018-0114):
 Create a new RSA certificate pair, inject a JWKS file with the details of the Public Key in it, then sign the data with the Private Key. If successful the application should use your provided key data to verify it.  
-*Use jwt_tool's -I flag to generate a new key pair, inject the JWKS containing the Public Key, and sign the token with the Private Key*
+*Use jwt_tool's -X s flag to generate a new key pair, inject the JWKS containing the Public Key, and sign the token with the Private Key*
+
+* If page returns valid then you have a bypass - go tampering.
+
+### Test vulns - null signature (CVE-2020-28042):
+Delete the signature from the end of the token. If vulnerable the application will fail to check the signature as it sees nothing that needs checking.  
+*Use jwt_tool's -X n flag to create the modified token* [IN PROGRESS]
 
 * If page returns valid then you have a bypass - go tampering.
 
