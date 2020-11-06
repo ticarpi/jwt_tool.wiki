@@ -12,6 +12,8 @@ When using a proxy tool you can tamper with your requests and read the responses
 
 >Thankfully with [jwt_tool v2](https://github.com/ticarpi/jwt_tool) you can now use the tool to send tokens to the application you are testing while capturing the requests/responses in a proxy tool like Burp.  
 It also now features a '*Playbook*' scanning mode that follows the methodology described below.  
+To use this option choose the **-M pb** mode and set up your requests to the application:  
+`$ python3 jwt_tool.py -t https://www.ticarpi.com/ -rc "jwt=JWT_HERE;anothercookie=test" -M pb`  
 The steps are detailed below, but (almost) all the steps are now performed automatically for you if you use that option.
 
 ## Setting up your system
@@ -110,8 +112,8 @@ then tweak the address to see if a new image is reflected in the page, or the te
 **Tampering in jwt_tool:**
 Enter tamper mode:
 * `python3 jwt_tool.py [token] -T`
-* Follow the menu to tamper various claims
-* Finally, choose to keep the original signature for this token
+* Follow the menu to tamper various claims  
+* (Optionally) set signing or exploit options via the **-X** or **-S** arguments  
 
 * If the changes are accepted then the application is processing these before (or regardless of) signature verification. Look to see if you can tamper anything crucial.
 * If the changes aren't reflected then the JWT claims are being processed in the correct order.
@@ -121,7 +123,7 @@ HMAC signed keys (algs HS256/HS384/HS512) use symmetric encryption, meaning the 
 As signature verifying is a self-contained process the token itself can be tested for valid passwords without having to send it back to the application to verify it.  
 HMAC JWT cracking is therefore an entirely **offline** affair and can be performed at GREAT SCALE by an attacker.  
 Many tools for JWT cracking exist, and `jwt_tool` is no exception. This is useful for a quick check against known leaked password lists, or default passwords.  
-*Use jwt_tool's -C flag alongside the -d dictionary.txt argument to attempt to verify the key against all the words in the dictionary file*
+Use jwt_tool's **-C** flag alongside the **-d** dictionary.txt argument to attempt to verify the key against all the words in the dictionary file
 
 This approach is useful, however due to the fact that a JWT is often the very KEY to the application, then a more robust testing strategy is recommended by using [hashcat](https://hashcat.net/hashcat/) to harness highly-parallelized cracking attempts with a wide range of techniques available. Indeed, if you have a compatible GPU you can harness cracking JWTs with hashcat  at the rate of hundreds of millions of guesses per second! With that in mind it is worth kicking off various tests in hashcat while you continue working through the rest of this methodology.  
 
@@ -158,7 +160,7 @@ If you stay *logged in* then your attack was successful and you can start playin
 
 ### Test Vulns - 'none' Algorithm (CVE-2015-9235):
 Set **"alg": "none"** with no signature, but don't change the payload - does page still return valid?  
-*Use jwt_tool's -A flag to switch the algorithm and ditch the signature*
+*Use jwt_tool's **-X a** flag to switch the algorithm and ditch the signature*
 
 * If the page returns valid then you have a bypass - go tampering.
 
