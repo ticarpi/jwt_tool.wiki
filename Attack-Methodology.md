@@ -10,17 +10,18 @@ In a pinch I've used curl, but to do that you'll need to reconstruct all the hea
 
 When using a proxy tool you can tamper with your requests and read the responses, so you can swap out JWTs and see what they do to the application.  
 
->Thankfully with [jwt_tool v2](https://github.com/ticarpi/jwt_tool) you can now use the tool to send tokens to the application you are testing while capturing the requests/responses in a proxy tool like Burp.  
+#### Playbook automation
+Thankfully with [jwt_tool v2](https://github.com/ticarpi/jwt_tool) you can now use the tool to send tokens to the application you are testing while capturing the requests/responses in a proxy tool like Burp.  
 It also now features a '*Playbook*' scanning mode that follows the methodology described below.  
-To use this option choose the **-M pb** mode and set up your requests to the application:  
+To use this option choose the **-M pb** mode and set up your requests to the application (e.g.):  
 `$ python3 jwt_tool.py -t https://www.ticarpi.com/ -rc "jwt=JWT_HERE;anothercookie=test" -M pb`  
-The steps are detailed below, but (almost) all the steps are now performed automatically for you if you use that option.
+The steps are detailed below (along with the standalone jwt_tool command), but (almost) all the steps are now performed automatically for you if you use that option.
 
 ## Setting up your system
 * Install your intercepting proxy
 * Set your browser to use the proxy for all HTTP(S) requests
 * Install the proxy's SSL certificate (if using an HTTPS connection)
-* (Optional) Install and setup jwt_tool v2
+* (Optional) Install and setup [jwt_tool v2](https://github.com/ticarpi/jwt_tool)
 * Use the target site as required, making sure the traffic is being seen in the intercepting proxy's history.
 
 ---
@@ -52,7 +53,7 @@ The steps are detailed below, but (almost) all the steps are now performed autom
 * Taking it further
   * Fuzzing existing claims (forcing errors)
   * Parameter Pollution (Claim Pollution?) [IN PROGRESS]
-  * Injecting unexpected claims [IN PROGRESS]
+  * Injecting common claims [IN PROGRESS]
 ---
 ## The Workflow
 
@@ -124,7 +125,8 @@ HMAC signed keys (algs HS256/HS384/HS512) use symmetric encryption, meaning the 
 As signature verifying is a self-contained process the token itself can be tested for valid passwords without having to send it back to the application to verify it.  
 HMAC JWT cracking is therefore an entirely **offline** affair and can be performed at GREAT SCALE by an attacker.  
 Many tools for JWT cracking exist, and `jwt_tool` is no exception. This is useful for a quick check against known leaked password lists, or default passwords.  
-Use jwt_tool's **-C** flag alongside the **-d** dictionary.txt argument to attempt to verify the key against all the words in the dictionary file
+Use jwt_tool's Cracking mode alongside a dictionary file to attempt to verify the key against all the words in the dictionary file:  
+`$ python3 jwt_tool.py JWT_HERE -C -d dictionary.txt`
 
 This approach is useful, however due to the fact that a JWT is often the very KEY to the application, then a more robust testing strategy is recommended by using [hashcat](https://hashcat.net/hashcat/) to harness highly-parallelized cracking attempts with a wide range of techniques available. Indeed, if you have a compatible GPU you can harness cracking JWTs with hashcat  at the rate of hundreds of millions of guesses per second! With that in mind it is worth kicking off various tests in hashcat while you continue working through the rest of this methodology.  
 
@@ -161,7 +163,8 @@ If you stay *logged in* then your attack was successful and you can start playin
 
 ### Test Vulns - 'none' Algorithm (CVE-2015-9235):
 Set **"alg": "none"** with no signature, but don't change the payload - does page still return valid?  
-*Use jwt_tool's **-X a** flag to switch the algorithm and ditch the signature*
+*Use jwt_tool's alg:none exploit mode to switch the algorithm and ditch the signature*  
+`$ python3 jwt_tool.py JWT_HERE -X a`
 
 * If the page returns valid then you have a bypass - go tampering.
 
@@ -169,19 +172,22 @@ Set **"alg": "none"** with no signature, but don't change the payload - does pag
 You'll need an RSA Public Key to test this. Sometimes the application provides this via an API, or something hidden in the docs. Check out [Finding Public Keys](https://github.com/ticarpi/jwt_tool/wiki/Finding-Public-Keys) for more tips.  
 You will also need to use the right format of the Public Key. If the key is provided then you're fine, if not then best guess is [PEM format](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail). Note that PEM should contain a single *newline* character at the end, however some tools may miss this off when exporting a key.  
 *Use jwt_tool's -V flag alongside the -pk public.pem argument to verify that the Public Key you found matches the key used to sign the token*  
-*Use jwt_tool's -K flag alongside the -pk public.pem argument to forge a new attack token*
+*Use jwt_tool's Key-Confusion exploit mode to forge a new attack token*  
+`$ python3 jwt_tool.py JWT_HERE -X k -pk my_public.pem`
 
 * If page returns valid then you have a bypass - go tampering.
 
 ### Test vulns - JWKS Injection (CVE-2018-0114):
 Create a new RSA certificate pair, inject a JWKS file with the details of the Public Key in it, then sign the data with the Private Key. If successful the application should use your provided key data to verify it.  
-*Use jwt_tool's -X s flag to generate a new key pair, inject the JWKS containing the Public Key, and sign the token with the Private Key*
+*Use jwt_tool to inject a custom JWKS containing the auto-generated Public Key, and sign the token with the corresponding Private Key*  
+`$ python3 jwt_tool.py JWT_HERE -X i`
 
 * If page returns valid then you have a bypass - go tampering.
 
 ### Test vulns - null signature (CVE-2020-28042):
 Delete the signature from the end of the token. If vulnerable the application will fail to check the signature as it sees nothing that needs checking.  
-*Use jwt_tool's -X n flag to create the modified token* [IN PROGRESS]
+*Use jwt_tool to create the modified token* [IN PROGRESS]  
+`$ python3 jwt_tool.py JWT_HERE -X n`
 
 * If page returns valid then you have a bypass - go tampering.
 
@@ -190,7 +196,8 @@ If the claim "kid" is used in the header, check the web directory for that file 
 
 ### "kid" issues - path traversal:
 If the claim "kid" is used in the header, check if you can use a different file in the file system. Pick a file you might be able to predict the content of, or maybe try "kid":"/dev/tcp/*yourIP*/*yourPort* to test connectivity, or even some SSRF payloads...  
-*Use jwt_tool's -T flag to tamper the JWT and change the value of the kid claim, then choose to keep the original signature*
+*Use jwt_tool to tamper the JWT and change the value of the kid claim, then choose to keep the original signature*  
+`$ python3 jwt_tool.py JWT_HERE -T`
 
 ---
 
@@ -214,8 +221,9 @@ If you find you get interactions in Burp Collaborator you should check if it is 
 ### Test vulns - JWKS Spoofing
 If the token uses a “jku” Header claim then check out the provided URL. This should point to a URL containing the JWKS file that holds the Public Key for verifying the token. Tamper the token to point the jku value to a web service you can monitor traffic for.
 
-If you get an HTTP interaction you now know that the server is trying to load keys from the URL you are supplying.
-*Use jwt_tool's -S flag alongside the -u http://example.com argument to generate a new key pair, inject your provided URL, generate a JWKS containing the Public Key, and sign the token with the Private Key*
+If you get an HTTP interaction you now know that the server is trying to load keys from the URL you are supplying.  
+*When using jwt_tool make sure the jwtconf.ini fie has been updated with the location of your personal JWKS*  
+`$ python3 jwt_tool.py JWT_HERE -X s`
 
 ---
 
@@ -232,7 +240,7 @@ If you observe the JWT being issued or renewed via a third-party service then it
 The “exp” Payload claim is used to check the expiry of a token. As JWTs are often used in the absence of session information, so they do need to be handled with care - in many cases capturing and replaying someone else’s JWT will allow you to masquerade as that user.  
 One mitigation against JWT replay attacks (that is advised by the JWT RFC) is to use the “exp” claim to set an expiry time for the token. It is also important to set the relevant checks in place in the application to make sure this value is processed and the token rejected where it is expired.
 If the token contains an “exp” claim and test time limits permit it - try storing the token and replaying it after the expiry time has passed.
-*Use jwt_tool's -R flag to read the content of the token, which includes timestamp parsing and expiry checking (timestamp in UTC)*
+*Use jwt_tool to read the content of the token: decoding includes timestamp parsing and expiry checking (timestamp in UTC)*
 
 * If the token still validates in the application then this may be a security risk as the token may NEVER expire.  
 
@@ -241,4 +249,6 @@ If the token contains an “exp” claim and test time limits permit it - try st
 ## Fuzzing and taking things further...
 Now you’ve run through the known and common attacks, ***but wait*** - this is not the end!  
 As every good app tester knows: every piece of user-submitted data that is processed by the application could be an attack vector.  As we know, we have full control of the contents of the token claims, so it’s time to get creative…  
-Fuzzing capabilities are *coming soon* to `jwt_tool`, but until then, and for suggestions of techniques and approaches, check out the [Tampering and Fuzzing](https://github.com/ticarpi/jwt_tool/wiki/Tampering-and-Fuzzing) page.
+Fuzzing capabilities are built into `jwt_tool` v2 in the Injection mode:  
+`$ python3 jwt_tool.py JWT_HERE -I -hc header1 -hv fuzzing_list.txt -hc header2 -hv testval2 -pc payload1 -pv testval3`
+For suggestions of techniques and approaches, check out the [Tampering and Fuzzing](https://github.com/ticarpi/jwt_tool/wiki/Tampering-and-Fuzzing) page.
