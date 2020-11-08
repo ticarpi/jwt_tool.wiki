@@ -37,7 +37,7 @@ On first run the tool will generate a config file, some utility files, logfile, 
   * `pb` = playbook audit
   * `er` = fuzz existing claims to force errors
   * `at` - All Tests!
-* `-V` Validate signatures
+* `-V` Verify signatures
 * `-I` Inject/Fuzz
 * `-T` Tamper (interactive) mode
 * `-Q` Query token ID
