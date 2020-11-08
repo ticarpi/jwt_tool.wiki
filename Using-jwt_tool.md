@@ -152,7 +152,7 @@ $ python3 jwt_tool.py JWT_HERE -I -hc header1 -hv testval1 -hc header2 -hv testv
 
 Fuzz values for header and payload claims by specifying a text file for any ONE (maximum) payload or header value (-hv/pv):    
 ```
-$ python3 jwt_tool.py JWT_HERE -I -hc header1 -hv fuzzing_list.txt -hc header2 -hv testval2 -pc payload1 =pv testval3
+$ python3 jwt_tool.py JWT_HERE -I -hc header1 -hv fuzzing_list.txt -hc header2 -hv testval2 -pc payload1 -pv testval3
 ```
 
 ## Querying the logfile
