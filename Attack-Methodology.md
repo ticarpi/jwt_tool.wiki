@@ -1,5 +1,3 @@
-> This page is under review - please visit [https://github.com/ticarpi/jwt_tool/wiki/Using-jwt_tool](https://github.com/ticarpi/jwt_tool/wiki/Using-jwt_tool) for the updated syntax for jwt_tool v2
-
 Below is presented a workflow for checking JWTs on a web application or an API.  
 
 ### Choosing your approach
