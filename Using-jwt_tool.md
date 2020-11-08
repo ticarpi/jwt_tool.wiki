@@ -20,6 +20,30 @@ On first run the tool will generate a config file, some utility files, logfile, 
 * In order to capture external service interactions - such as DNS lookups and HTTP requests - put your unique address for Burp Collaborator (or other alternative tools such as RequestBin) into the config file as the "httplistener" value.  
 ***Review the other options in the config file to customise your experience.***
 
+---
+## Common Flags
+* `-X` eXploits
+  * `a` = alg:none
+  * `s` = spoof JWKS (specify JWKS URL with -ju, or set in jwtconf.ini to automate this attack)
+  * `k` = key confusion (specify public key with -pk)
+  * `i` = inject inline JWKS
+* `-S` Signing
+  * `hs256/hs384/hs512` = HMAC-SHA signing (specify a secret with -k/-p)
+  * `rs256/rs384/hs512` = RSA signing (specify an RSA private key with -pr)
+  * `ec256/ec384/ec512` = Elliptic Curve signing (specify an EC private key with -pr)
+  * `ps256/ps384/ps512` = PSS-RSA signing (specify an RSA private key with -pr)
+* `-C` Check/Crack
+* `-M` Scanning Modes
+  * `pb` = playbook audit
+  * `er` = fuzz existing claims to force errors
+  * `at` - All Tests!
+* `-V` Validate signatures
+* `-I` Inject/Fuzz
+* `-T` Tamper (interactive) mode
+* `-Q` Query token ID
+
+---
+
 ## Basic usage:
 
 Run jwt_tool and see the usage information:  
